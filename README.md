@@ -1,6 +1,6 @@
 # Akito X Arc · Intel Arc and DirectX 12
 
-[English website](https://gustavoakitoakitonero-create.github.io/Akito-X-Arc-Site/) · [Português brasileiro](https://gustavoakitoakitonero-create.github.io/Akito-X-Arc-Site/pt-br.html) · [Discord](https://discord.gg/sGXFsScgjz) · [Community source and test kit](https://github.com/gustavoakitoakitonero-create/Akito-X-Arc-Community)
+[English website](https://gustavoakitoakitonero-create.github.io/Akito-X-Arc-Site/) · [Português brasileiro](https://gustavoakitoakitonero-create.github.io/Akito-X-Arc-Site/pt-br.html) · [Discord](https://discord.gg/sGXFsScgjz) · [Fluxer](https://gustavoakitoakitonero-create.github.io/Akito-X-Arc-Site/#participar) · [Community source and test kit](https://github.com/gustavoakitoakitonero-create/Akito-X-Arc-Community)
 
 Akito X Arc is an independent fork of VODKA for **Intel Arc graphics cards**. Our reference card is the Arc B580. We welcome test results from other A-Series and B-Series models.
 

@@ -1,4 +1,12 @@
 'use strict';
+function openGuide() {
+  if (location.hash === '#test-guide') document.getElementById('test-guide').open = true;
+}
+openGuide();
+window.addEventListener('hashchange', openGuide);
+if (Date.now() >= Date.parse('2026-12-21T01:29:43.422Z')) {
+  document.querySelectorAll('a[href="https://fluxer.gg/CoGeKhha"]').forEach(link => link.remove());
+}
 // Somente contagens agregadas por segundo, sem logs de processo.
 const bins = [24,23,24,24,24,24,27,27,26,26,26,26,26,19,26,26,25,25,26,25,25,26,25,26,26,24,22,23,21,20,20,21,20,21,20,24,32,32,33,30,33,32,32,31,29,30,30,30,30,30,25,24,26,27,27,27,27,28,27,27,27,27,26,26,26,27,24,20,19,19,19,28,31,23,22,22,21,24,24,28,28,29,28,27,20,21,21,20,28,30,29,29,30,29,29,22,21,22,20,20,20,25,27,26,24,28,26,28,28,26,24,21,19,20,19,20,21,20,20,21];
 const orbit = document.querySelector('#orbit');

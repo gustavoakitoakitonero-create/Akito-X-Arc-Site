@@ -92,3 +92,10 @@ small{font-size:13px}.panel{padding:0 5%;margin-top:19px}.graph{height:172px}.la
 @media(max-width:840px){nav{display:none}}
 @media(max-width:445px){.tools{gap:11px}.button.small{padding:10px 11px;gap:4px;font-size:14px}.small span,.language:before{display:none}.brand{font-size:17px}.brand img{width:30px}.language{font-size:13px}}
 @media(max-width:345px){.brand img{display:none}.bar{gap:6px}.tools{gap:7px}}
+.invites{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.invites .button{margin:0;padding:14px 16px;gap:11px;white-space:nowrap}
+.invites .button:last-child{background:#142940;color:var(--white);border:1px solid #416181}
+@media(max-width:1040px){nav{display:none}}
+@media(max-width:570px){.tools{gap:9px}.tools .button.small{padding:10px 9px;font-size:13px}.tools .small span,.language:before{display:none}}
+@media(max-width:410px){.brand img{display:none}.bar{gap:4px}.tools{gap:7px}.tools .button.small{padding:9px 6px}}
+@media(max-width:345px){.bar{flex-wrap:wrap;height:auto;padding:10px 0;justify-content:center;gap:6px 16px}}

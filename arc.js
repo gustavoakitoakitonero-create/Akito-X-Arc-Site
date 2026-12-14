@@ -58,7 +58,7 @@ function chart(){
   seek.hidden=false;
   function update(){
     const i=Number(seek.value)-1,n=bins[i];
-    label.textContent='Segundo '+(i+1)+' · '+n+' eventos';
+    label.textContent=document.documentElement.lang==='en'?'Second '+(i+1)+' · '+n+' events':'Segundo '+(i+1)+' · '+n+' eventos';
     seek.setAttribute('aria-valuetext',label.textContent);
     svg.querySelector('#cursor').innerHTML='<path stroke="#fff" opacity=".4" d="M'+x(i)+' 10V'+y(15)+'"/><circle fill="#06284a" stroke="#affaff" stroke-width="3" cx="'+x(i)+'" cy="'+y(n)+'" r="5"/>';
   }
@@ -69,5 +69,11 @@ function chart(){
   seek.onpointermove=ev=>{seek.value=Math.round((ev.offsetX-pad)*119/range)+1;update()};
   if(document.activeElement===seek)update();
 }
+const language=document.querySelector('.language');
+function syncAnchor(){
+  language.hash=['#resultados','#diario','#participar','#topo'].includes(location.hash)?location.hash:'';
+}
+syncAnchor();
+addEventListener('hashchange',syncAnchor);
 new ResizeObserver(paint).observe(orbit);
 new ResizeObserver(chart).observe(svg);

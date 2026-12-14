@@ -1,11 +1,9 @@
-# Akito X Arc · Intel Arc e DirectX 12
+# Akito X Arc · Intel Arc and DirectX 12
 
-[Acompanhe as medições e o diário de desenvolvimento](https://gustavoakitoakitonero-create.github.io/Akito-X-Arc-Site/) · [Entre no Discord](https://discord.gg/sGXFsScgjz)
+[English website](https://gustavoakitoakitonero-create.github.io/Akito-X-Arc-Site/) · [Português brasileiro](https://gustavoakitoakitonero-create.github.io/Akito-X-Arc-Site/pt-br.html) · [Discord](https://discord.gg/sGXFsScgjz) · [Community source and test kit](https://github.com/gustavoakitoakitonero-create/Akito-X-Arc-Community)
 
-Desenvolvemos um fork do VODKA voltado às **placas de vídeo Intel Arc**. A B580 é a referência atual para desempenho, estabilidade e qualidade de imagem. Buscamos colaboradores com outras placas das séries A e B.
+Akito X Arc is an independent fork of VODKA for **Intel Arc graphics cards**. Our reference card is the Arc B580. We welcome test results from other A-Series and B-Series models.
 
-Este repositório contém a página de acompanhamento. As chamadas de teste ficam em **#testes-abertos** no Discord. Não há distribuição de executáveis neste repositório.
+This repository hosts the progress site. It contains no executables. The site distinguishes isolated checks, gameplay measurements and unresolved issues. To participate, see the test calls in **#testes-abertos**. Share your GPU, driver, build, resolution and observations. Keep personal information and game files out of reports.
 
-As atualizações separam resultados de bancada, medições no jogo e hipóteses em investigação. Para colaborar, indique modelo da placa, versão do driver, versão testada, resolução, cena e o que observou. Preserve dados pessoais e não envie arquivos de jogos.
-
-Projeto independente. A fonte Archivo é distribuída sob a [SIL Open Font License](OFL.txt).
+Archivo is distributed under the [SIL Open Font License](OFL.txt).

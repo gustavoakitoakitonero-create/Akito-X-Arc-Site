@@ -24,7 +24,8 @@
 <div class="intro">
 <p class="tag"><i></i> Desenvolvimento independente</p>
 <h1>DirectX 12 na<br><em>Intel Arc B580</em></h1>
-<p class="lead">O Akito X Arc é um fork do VODKA focado nas placas de vídeo Intel Arc. A primeira meta é manter 30 FPS com imagem estável, sem geração de quadros.</p>
+<p class="lead">Tem uma Intel Arc A ou B? Precisamos de testadores para comparar objetos que piscam, listras e reflexos na água. Não precisa saber programar.</p>
+<div class="join-now"><a class="button" href="https://discord.gg/sGXFsScgjz">Discord <span aria-hidden="true">↗</span></a><a class="button" href="https://fluxer.gg/MAJWu49z">Fluxer <span aria-hidden="true">↗</span></a></div>
 <div class="actions"><a class="button" href="#resultados">Ver resultados <span aria-hidden="true">↓</span></a><a class="more" href="#participar">Quero testar <span aria-hidden="true">↗</span></a></div>
 </div></div></section>
 <section id="resultados" class="wrap">
@@ -55,26 +56,28 @@
 </article>
 </section>
 <section id="diario" class="wrap split">
-<div><p class="tag">Diário técnico</p><h2>O que mudou</h2><p class="lead">A 30 FPS, cada quadro dispõe de 33,33 ms. A GPU ultrapassou esse tempo em 2.587 intervalos da rodada 96.</p></div>
+<div><p class="tag">Diário técnico</p><h2>O que mudou</h2><p class="lead">16 dez 2026 · Precisamos de resultados de quem usa Intel Arc A e B. A rodada 96 continua como referência histórica de desempenho.</p><p class="release-link"><a class="more" href="https://github.com/gustavoakitoakitonero-create/Akito-X-Arc-Community/blob/main/UPDATE-2026-12-16.md">GitHub · 16/12/2026 ↗</a></p></div>
 <div>
-<details open><summary><b>Em investigação</b>Piscadas e objetos escuros</summary><p>Ajustamos a grade de iluminação ao tamanho da máscara. Em quatro ocorrências, o verde já aparecia na entrada do XeSS. Ainda faltam amostras para localizar a origem das piscadas.</p></details>
-<details><summary><b>Em investigação</b>Travamento do dispositivo</summary><p>Na rodada 95, o DirectX registrou DEVICE_HUNG no quadro 4.801. A queda da memória disponível veio depois do aviso. A rodada 96 terminou sem nova remoção, mas a causa permanece em aberto.</p></details>
-<details><summary><b class="ok">Teste isolado</b>Menos reservas de memória</summary><p>Ao agrupar pedidos simultâneos de 12 threads, reduzimos a reserva de 1.536 para 128 MiB por lote em teste isolado. Durante o jogo, nove pedidos aproveitaram duas reservas sem exceder o tempo de espera. O ganho de FPS ainda precisa ser medido.</p></details>
-<details><summary><b class="ok">Teste na B580</b>Leitura de dados gráficos</summary><p>Na correção posterior à rodada 96, os 972 valores lidos na GPU coincidiram com a referência da CPU. O próximo passo é comparar o mesmo percurso com e sem a correção e verificar se os defeitos visuais diminuem.</p></details>
+<details open><summary><b>Em investigação</b>Objetos da ponte aparecem perto da câmera</summary><p>Em movimento, objetos distantes piscam e algumas superfícies parecem mudar de posição. Ao chegar perto, a imagem se estabiliza. Também vimos reflexos vermelhos incorretos na água. Ainda precisamos identificar qual desenho produziu cada falha.</p></details>
+<details><summary><b>DX12</b>Geometria, memória e reflexos</summary><p>O núcleo mantém os buffers de geometria e os descritores até a GPU terminar de usá-los. A carga opcional acompanha a memória disponível. Estamos verificando profundidade, visibilidade e reflexos na água separadamente. A participação do driver ainda é uma hipótese.</p></details>
+<details><summary><b>Diagnóstico</b>22,51 FPS exibidos com ray tracing</summary><p>Na B580, o Windows registrou 45.890 exibições em 2.039 segundos medidos. Só 74 segundos chegaram a 30 FPS. Usamos DirectX 12, RT por hardware e XeSS de 720p para 1080p, com FG e MFG desligados. O percurso manual e a coleta alteraram os tempos. A rodada 96 usou outra configuração.</p></details>
+<details><summary><b class="ok">Teste isolado</b>Meshlets cruzando o plano da câmera</summary><p>A B580 reproduziu a cobertura prevista em 96 casos com profundidade normal e invertida. Detectamos as 32 trocas intencionais de vértice. A cena do jogo ainda exige conferir os níveis de profundidade e a seleção das instâncias.</p></details>
+<details><summary><b>Em investigação</b>Estabilidade da GPU</summary><p>A sessão com RT terminou sem registro de remoção do dispositivo. O erro DEVICE_HUNG já ocorreu em outras sessões e continua em investigação.</p></details>
+<details><summary><b>Prévia em código</b>Launcher portátil 0.6.1</summary><p>A prévia da Community 02 passou em 101 testes da interface, 43 do launcher e uma verificação de componentes. O download para Windows continua na Community 01. Identifique a versão no relato.</p></details>
 </div>
 </section>
 <section id="participar" class="wrap">
-<div class="community"><div><p class="tag">Comunidade</p><h2>Qual é a sua Intel Arc?</h2>
-<p class="lead">Buscamos testadores com placas Intel Arc das séries A e B. Usamos a B580 como referência para comparar desempenho e falhas de imagem entre modelos.</p>
+<div class="community"><div><p class="tag">Comunidade</p><h2>Ajude a testar na sua Intel Arc</h2>
+<p class="lead">Precisamos de colaboradores com Intel Arc das séries A e B. Compare sua placa com a B580 e conte o que viu, mesmo se a imagem ficou estável.</p>
 <div class="invites"><a class="button" href="https://discord.gg/sGXFsScgjz">Entrar no Discord <span aria-hidden="true">↗</span></a><a class="button" href="https://fluxer.gg/MAJWu49z">Entrar no Fluxer <span aria-hidden="true">↗</span></a></div></div>
 <ol>
 <li><h3>Apresente a sua GPU</h3><p>Em <strong>#my-intel-gpu</strong>, informe o modelo, a versão do driver e a memória.</p></li>
-<li><h3>Acompanhe as rodadas</h3><p>Veja as novidades em <strong>#intel-arc-progress</strong> e as chamadas em <strong>#open-testing</strong>. <a href="https://github.com/gustavoakitoakitonero-create/Akito-X-Arc-Community/releases/tag/community-01">Kit experimental e fontes ↗</a></p></li>
+<li><h3>Acompanhe as rodadas</h3><p>Veja as novidades em <strong>#intel-arc-progress</strong> e as chamadas em <strong>#open-testing</strong>. <a href="https://github.com/gustavoakitoakitonero-create/Akito-X-Arc-Community/releases/tag/community-01">Community 01 para Windows e fontes ↗</a></p></li>
 <li><h3>Conte o que aconteceu</h3><p>Use software autorizado. Em <strong>#results-and-bugs</strong>, inclua a versão, a cena, os FPS e como repetir o erro. Omita dados pessoais e arquivos do jogo.</p></li>
 </ol></div>
 <details id="test-guide"><summary>Guia de testes em inglês e português</summary>
 <p><a class="language" lang="en" hreflang="en" href="index.html#test-guide">Read the guide in English</a></p>
-<p>Ao terminar a preparação dos pipelines, teste a mesma cena três vezes com Ray Tracing e geração de quadros desligados. Alterne a câmera entre uma janela clara e o interior escuro. Observe piscadas verdes ou pretas e blocos nas sombras. Se a GPU travar, encerre o teste.</p>
+<p>Ative o ray tracing por hardware e desligue FG e MFG. Repita a mesma cena três vezes. Aproxime-se da ponte, recue e gire a câmera sem andar. Anote quando os objetos piscam, mudam de posição ou se estabilizam. Se a GPU travar, encerre o teste.</p>
 <p>Para medir FPS, registre 120 segundos com controle do personagem. Não conte menus nem cenas dirigidas. Informe também quando não vir falhas.</p>
 <p>Você pode participar em inglês ou português. No Fluxer, use a opção Traduzir no menu da mensagem para abrir o tradutor escolhido por você. Evite enviar dados pessoais ao tradutor.</p>
 </details></section>

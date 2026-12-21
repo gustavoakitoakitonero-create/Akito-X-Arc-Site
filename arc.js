@@ -5,7 +5,7 @@ function openGuide() {
 openGuide();
 window.addEventListener('hashchange', openGuide);
 // Somente contagens agregadas por segundo, sem logs de processo.
-const bins = [24,23,24,24,24,24,27,27,26,26,26,26,26,19,26,26,25,25,26,25,25,26,25,26,26,24,22,23,21,20,20,21,20,21,20,24,32,32,33,30,33,32,32,31,29,30,30,30,30,30,25,24,26,27,27,27,27,28,27,27,27,27,26,26,26,27,24,20,19,19,19,28,31,23,22,22,21,24,24,28,28,29,28,27,20,21,21,20,28,30,29,29,30,29,29,22,21,22,20,20,20,25,27,26,24,28,26,28,28,26,24,21,19,20,19,20,21,20,20,21];
+const bins = [16,20,18,18,17,20,20,22,23,21,19,17,20,22,21,22,24,24,25,23,22,25,25,22,26,25,25,25,23,24,26,25,27,25,24,24,24,24,26,27,24,25,23,25,24,26,26,25,25,26,28,27,27,30,28,28,25,24,27,24,25,25,25,23,25,22,24,25,19,22,24,24,23,23,23,24,24,25,23,23,19,23,23,22,23,23,23,22,24,21,22,23,22,23,23,24,21,21,23,23,24,22,23,22,23,24,23,23,23,23,24,23,24,26,26,23,23,22,23,24];
 const orbit = document.querySelector('#orbit');
 const svg = document.querySelector('#line');
 const seek = document.querySelector('#seek');
@@ -55,17 +55,17 @@ function paint() {
 
 function chart(){
   const w=svg.clientWidth,h=svg.clientHeight, pad=26, range=w-pad-10;
-  const x=i=>pad+range*i/119, y=n=>10+(h-36)*(35-n)/20;
-  const ticks=[15,20,25,30,35].map(n=>'<path d="M'+pad+' '+y(n)+'h'+range+'" stroke="'+(n===30?'#d3ae66':'#243446')+'" '+(n===30?'stroke-dasharray="5 5"':'')+'/><text x="0" y="'+(y(n)+4)+'" fill="'+(n===30?'#ffd484':'#91a5bd')+'">'+n+'</text>').join('');
+  const x=i=>pad+range*i/119, y=n=>10+(h-36)*(35-n)/35;
+  const ticks=[0,10,20,30,35].map(n=>'<path d="M'+pad+' '+y(n)+'h'+range+'" stroke="'+(n===30?'#d3ae66':'#243446')+'" '+(n===30?'stroke-dasharray="5 5"':'')+'/><text x="0" y="'+(y(n)+4)+'" fill="'+(n===30?'#ffd484':'#91a5bd')+'">'+n+'</text>').join('');
   const seconds=(w>480?[1,20,40,60,80,100,120]:[1,30,60,90,120]).map(s=>'<text x="'+x(s-1)+'" y="'+(h-2)+'" text-anchor="middle" fill="#91a5bd">'+s+'s</text>').join('');
   const line=bins.map((n,i)=>(i?'L':'M')+x(i)+' '+y(n)).join(' ');
-  svg.innerHTML='<defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#28dfff" stop-opacity=".4"/><stop offset="1" stop-color="#158aff" stop-opacity=".02"/></linearGradient></defs><g font-family="Consolas,monospace" font-size="11">'+ticks+seconds+'</g><path fill="url(#fill)" d="'+line+'V'+y(15)+'H'+pad+'Z"/><path fill="none" stroke="#62ddff" stroke-width="2" stroke-linejoin="round" d="'+line+'"/><g id="cursor"></g>';
+  svg.innerHTML='<defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#28dfff" stop-opacity=".4"/><stop offset="1" stop-color="#158aff" stop-opacity=".02"/></linearGradient></defs><g font-family="Consolas,monospace" font-size="11">'+ticks+seconds+'</g><path fill="url(#fill)" d="'+line+'V'+y(0)+'H'+pad+'Z"/><path fill="none" stroke="#62ddff" stroke-width="2" stroke-linejoin="round" d="'+line+'"/><g id="cursor"></g>';
   seek.hidden=false;
   function update(){
     const i=Number(seek.value)-1,n=bins[i];
-    label.textContent=document.documentElement.lang==='en'?'Second '+(i+1)+' · '+n+' events':'Segundo '+(i+1)+' · '+n+' eventos';
+    label.textContent=document.documentElement.lang==='en'?'Second '+(i+1)+' · '+n+' frames':'Segundo '+(i+1)+' · '+n+' quadros';
     seek.setAttribute('aria-valuetext',label.textContent);
-    svg.querySelector('#cursor').innerHTML='<path stroke="#fff" opacity=".4" d="M'+x(i)+' 10V'+y(15)+'"/><circle fill="#06284a" stroke="#affaff" stroke-width="3" cx="'+x(i)+'" cy="'+y(n)+'" r="5"/>';
+    svg.querySelector('#cursor').innerHTML='<path stroke="#fff" opacity=".4" d="M'+x(i)+' 10V'+y(0)+'"/><circle fill="#06284a" stroke="#affaff" stroke-width="3" cx="'+x(i)+'" cy="'+y(n)+'" r="5"/>';
   }
   function reset(){label.textContent=total;svg.querySelector('#cursor').replaceChildren()}
   seek.onfocus=seek.oninput=update;

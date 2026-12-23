@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070c14">
-<meta name="description" content="Akito X ARC 0.7.0, an open-source Windows launcher for Intel Arc. Up to 28 base FPS over five seconds on a B580. Full run and download.">
+<meta name="description" content="Akito X ARC 0.7.1 for Windows. Download the open-source DX12 launcher, explore the B580 benchmark and join Intel Arc testing.">
 <title>Akito X ARC · Open-source launcher for Intel Arc</title>
 <link rel="icon" href="arc.svg" type="image/svg+xml">
 <link rel="preload" href="archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="arc.css">
 <link rel="alternate" hreflang="pt-BR" href="pt-br.html">
-<script src="arc.js" defer></script>
+<script src="arc.js?v=071" defer></script>
 </head>
 <body id="topo">
 <header><div class="wrap bar">
@@ -22,43 +22,40 @@
 <section class="hero"><div class="wrap">
 <div class="art" aria-hidden="true"><canvas id="orbit"></canvas></div>
 <div class="intro">
-<p class="tag"><i></i> v0.7.0 &nbsp; / &nbsp; Battlemage Edition</p>
+<p class="tag"><i></i> v0.7.1 &nbsp; / &nbsp; Battlemage Edition</p>
 <h1>Akito X ARC<br><em>Intel Arc B580</em></h1>
-<p class="lead">An open-source DirectX 12 launcher by Gustavo Akito. Up to <strong>28 FPS without Frame Generation</strong> over five seconds in a B580 test. The two-minute average was 23.41 FPS.</p>
-<div class="join-now"><a class="button" href="https://github.com/gustavoakitoakitonero-create/Akito-X-Arc-Community/releases/tag/v0.7.0">Download 0.7.0 <span aria-hidden="true">↓</span></a><a class="button" href="https://github.com/gustavoakitoakitonero-create/Akito-X-Arc-Community/releases/download/v0.7.0/Akito-X-ARC-0.7.0-source.zip">Source code ↗</a></div>
+<p class="lead">An open-source DirectX 12 launcher by Gustavo Akito. Version 0.7.1 adds ReBAR Direct and five Xe2 shaders. Our B580 averaged <strong>19.51 FPS without Frame Generation</strong> in the latest 1080p run.</p>
+<div class="join-now"><a class="button" href="https://github.com/gustavoakitoakitonero-create/Akito-X-Arc-Community/releases/tag/v0.7.1">Download 0.7.1 <span aria-hidden="true">↓</span></a><a class="button" href="https://github.com/gustavoakitoakitonero-create/Akito-X-Arc-Community/releases/download/v0.7.1/Akito-X-ARC-0.7.1-source.zip">Source code ↗</a></div>
 <div class="actions"><a class="more" href="#participar">Join Arc A / B testing ↓</a><a class="more" href="https://discord.gg/sGXFsScgjz">Discord ↗</a><a class="more" href="https://fluxer.gg/MAJWu49z">Fluxer ↗</a></div>
 </div></div></section>
 <section id="resultados" class="wrap">
-<div class="sectionTitle"><div><p class="tag">BM4 · KR06B &nbsp; / &nbsp; 21.12.2026</p><h2>Base FPS in gameplay</h2></div><span class="status">30 FPS goal open</span></div>
+<div class="sectionTitle"><div><p class="tag">BM4 · 0.7.1 &nbsp; / &nbsp; 23.12.2026</p><h2>Base FPS in gameplay</h2></div><span class="status">30 FPS goal open</span></div>
 <article class="panel">
 <div class="metrics">
-<div>Best 5 seconds<strong>28 <small>FPS</small></strong></div>
-<div>120 s average<strong>23.41 <small>FPS</small></strong></div>
-<div>1% low<strong>13.05 <small>FPS</small></strong></div>
-<div>P99 frame time<strong>70.87 <small>ms</small></strong></div>
+<div>Run average<strong>19.51 <small>FPS</small></strong></div>
+<div>Best interval<strong>25.10 <small>FPS</small></strong></div>
+<div>Mean frame time<strong>51.25 <small>ms</small></strong></div>
+<div>Average VRAM<strong>8.14 <small>GiB</small></strong></div>
 </div>
 <figure>
-<div class="label"><h3>Original frames per second</h3><output id="readout" for="seek">120 s · 2,810 frames</output></div>
-<div class="graph"><svg id="line" role="img" aria-label="Base FPS for each of the 120 seconds"></svg><input id="seek" type="range" min="1" max="120" value="1" aria-label="Second of the run" hidden></div>
-<figcaption>Seconds 50–55 recorded 140 frames. The KR06B test used an experimental build. Results vary by scene. The portable release has no guaranteed frame rate.</figcaption>
+<div class="label"><h3>Base FPS by interval</h3><output id="readout" for="seek">123 s · 2,402 frames</output></div>
+<div class="graph"><svg id="line" role="img" aria-label="Base FPS in 24 intervals"></svg><input id="seek" type="range" min="1" max="24" value="1" aria-label="Interval" hidden></div>
+<figcaption>Each point covers about five seconds. A separate, lighter two-minute stretch averaged 29.33 FPS. Neither run demonstrated sustained 30 FPS.</figcaption>
 </figure>
-<details><summary>Test setup and method</summary>
-<p>After warm-up, the two-minute sample used 2,810 frame times from the engine. The best of 24 consecutive five-second intervals reached 28 FPS. The slowest 29 frames define the 1% low.</p>
+<details><summary>Test setup and method</summary><p>After warm-up we counted 2,402 frames over 123 seconds. The chart shows engine averages for 24 consecutive intervals. The mean frame time was 51.25 ms.</p>
 <dl>
 <dt>Hardware</dt><dd>Arc B580 12 GB · driver 32.0.101.9261 · i7-10700K · 32 GB RAM · Windows 11</dd>
 <dt>Picture</dt><dd>Series S · DX12 · XeSS 1136 × 640 → 1920 × 1080 · hardware RT · FG/MFG off</dd>
-<dt>Timing</dt><dd>P50 41.66 ms · P95 59.01 ms · P99 70.87 ms</dd>
-
-
 </dl>
-<p>A separate, more demanding balcony run averaged 16.22 FPS. Different routes represent different workloads.</p>
+<p>Above 7,000 draw calls per frame, the B580 averaged 17.55 FPS in this run and 17.79 FPS in the earlier session.</p>
 </details>
 </article>
 </section>
 <section id="diario" class="wrap split">
-<div><p class="tag">Development log</p><h2>What changed</h2><p class="lead">21 Dec 2026 · Testers with Intel Arc A-Series and B-Series cards are welcome.</p></div>
+<div><p class="tag">Development log</p><h2>What changed</h2><p class="lead">23 Dec 2026 · Testers with Intel Arc A-Series and B-Series cards are welcome.</p></div>
 <div>
-<details open><summary><b class="ok">Battlemage</b>Cleaner geometry on B580</summary><p>The tester saw stable trees, boats and distant objects in the BM2 Series S session. Series X and PS5 Pro can still show unstable boat physics or slow motion at low FPS.</p></details>
+<details open><summary><b class="ok">0.7.1</b>Direct uploads on B580</summary><p>The new renderer path writes buffers directly to GPU memory when supported. It also batches transfers and prepares commands in parallel. Extract the new ZIP into a fresh folder and keep your existing saves and pipeline cache.</p></details>
+<details><summary><b class="ok">Battlemage</b>Cleaner geometry on B580</summary><p>The tester saw stable trees, boats and distant objects in the BM2 Series S session. Series X and PS5 Pro can still show unstable boat physics or slow motion at low FPS.</p></details>
 <details><summary><b>DX12</b>Geometry, memory and reflections</summary><p>The core now keeps geometry buffers and descriptors alive until the GPU finishes using them. Optional work adapts to memory pressure. We are checking depth, visibility and water reflections separately. The cause is still open, including the possible role of the driver.</p></details>
 <details><summary><b>Diagnostic run</b>22.51 displayed FPS with ray tracing</summary><p>On the B580, Windows recorded 45,890 display events over 2,039 measured seconds. Only 74 seconds reached 30 FPS. We used DirectX 12, hardware RT and XeSS from 720p to 1080p with FG and MFG off. The manual route and data collection affected timing. Run 96 used different settings.</p></details>
 <details><summary><b class="ok">Isolated test</b>Meshlets crossing the camera plane</summary><p>The B580 matched expected coverage in 96 cases with forward and reverse depth. All 32 intentional vertex swaps were detected. We still need to verify depth levels and instance selection in the game.</p></details>
@@ -72,7 +69,7 @@
 <div class="invites"><a class="button" href="https://discord.gg/sGXFsScgjz">Join Discord <span aria-hidden="true">↗</span></a><a class="button" href="https://fluxer.gg/MAJWu49z">Join Fluxer <span aria-hidden="true">↗</span></a></div></div>
 <ol>
 <li><h3>Tell us about your GPU</h3><p>Share your GPU model, driver version and memory in <strong>#my-intel-gpu</strong>.</p></li>
-<li><h3>Follow the tests</h3><p>Find progress reports in <strong>#intel-arc-progress</strong> and test calls in <strong>#open-testing</strong>. <a href="https://github.com/gustavoakitoakitonero-create/Akito-X-Arc-Community/releases/tag/v0.7.0">v0.7.0 for Windows and source ↗</a></p></li>
+<li><h3>Follow the tests</h3><p>Find progress reports in <strong>#intel-arc-progress</strong> and test calls in <strong>#open-testing</strong>. <a href="https://github.com/gustavoakitoakitonero-create/Akito-X-Arc-Community/releases/tag/v0.7.1">v0.7.1 for Windows and source ↗</a></p></li>
 <li><h3>Report your results</h3><p>Use authorized software. In <strong>#results-and-bugs</strong>, include your build, scene, FPS and steps to reproduce the issue. Leave out personal details and game files.</p></li>
 </ol></div>
 <details id="test-guide"><summary>Testing guide in English and Portuguese</summary>

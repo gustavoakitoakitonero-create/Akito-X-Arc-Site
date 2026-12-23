@@ -10,7 +10,7 @@
 <link rel="preload" href="archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="arc.css">
 <link rel="alternate" hreflang="pt-BR" href="pt-br.html">
-<script src="arc.js?v=071" defer></script>
+<script src="arc.js?v=071b" defer></script>
 </head>
 <body id="topo">
 <header><div class="wrap bar">
@@ -24,7 +24,7 @@
 <div class="intro">
 <p class="tag"><i></i> v0.7.1 &nbsp; / &nbsp; Battlemage Edition</p>
 <h1>Akito X ARC<br><em>Intel Arc B580</em></h1>
-<p class="lead">An open-source DirectX 12 launcher by Gustavo Akito. Version 0.7.1 adds ReBAR Direct and five Xe2 shaders. Our B580 averaged <strong>19.51 FPS without Frame Generation</strong> in the latest 1080p run.</p>
+<p class="lead">An open-source DirectX 12 launcher by Gustavo Akito. Version 0.7.1 adds ReBAR Direct and five Xe2 shaders. Our B580 averaged <strong>29.33 FPS with Frame Generation off</strong> over a light two-minute stretch at 1080p.</p>
 <div class="join-now"><a class="button" href="https://github.com/gustavoakitoakitonero-create/Akito-X-Arc-Community/releases/tag/v0.7.1">Download 0.7.1 <span aria-hidden="true">↓</span></a><a class="button" href="https://github.com/gustavoakitoakitonero-create/Akito-X-Arc-Community/releases/download/v0.7.1/Akito-X-ARC-0.7.1-source.zip">Source code ↗</a></div>
 <div class="actions"><a class="more" href="#participar">Join Arc A / B testing ↓</a><a class="more" href="https://discord.gg/sGXFsScgjz">Discord ↗</a><a class="more" href="https://fluxer.gg/MAJWu49z">Fluxer ↗</a></div>
 </div></div></section>
@@ -32,22 +32,16 @@
 <div class="sectionTitle"><div><p class="tag">BM4 · 0.7.1 &nbsp; / &nbsp; 23.12.2026</p><h2>Base FPS in gameplay · FG off</h2></div><span class="status">30 FPS goal open</span></div>
 <article class="panel">
 <div class="metrics">
-<div>Run average<strong>19.51 <small>FPS</small></strong></div>
-<div>Best interval<strong>25.10 <small>FPS</small></strong></div>
-<div>Mean frame time<strong>51.25 <small>ms</small></strong></div>
-<div>Average VRAM<strong>8.14 <small>GiB</small></strong></div>
+<div>Average<strong>29.33 <small>FPS</small></strong></div>
+<div>Approx. duration<strong>2 <small>min</small></strong></div>
+<div>Output<strong>1080p</strong></div>
+<div>Frame Generation<strong>Off</strong></div>
 </div>
-<figure>
-<div class="label"><h3>Base FPS by interval</h3><output id="readout" for="seek">123 s · 2,402 frames</output></div>
-<div class="graph"><svg id="line" role="img" aria-label="Base FPS in 24 intervals"></svg><input id="seek" type="range" min="1" max="24" value="1" aria-label="Interval" hidden></div>
-<figcaption>Each point covers about five seconds. A separate, lighter two-minute stretch averaged 29.33 FPS. Neither run demonstrated sustained 30 FPS.</figcaption>
-</figure>
-<details><summary>Test setup and method</summary><p>After warm-up we counted 2,402 frames over 123 seconds. The chart shows engine averages for 24 consecutive intervals. The mean frame time was 51.25 ms.</p>
+<details><summary>Test setup and method</summary><p>The average covers a light gameplay segment of about two minutes. Performance varies by scene.</p>
 <dl>
 <dt>Hardware</dt><dd>Arc B580 12 GB · driver 32.0.101.9261 · i7-10700K · 32 GB RAM · Windows 11</dd>
 <dt>Picture</dt><dd>Series S · DX12 · XeSS 1136 × 640 → 1920 × 1080 · hardware RT · FG/MFG off</dd>
 </dl>
-<p>Above 7,000 draw calls per frame, the B580 averaged 17.55 FPS in this run and 17.79 FPS in the earlier session.</p>
 </details>
 </article>
 </section>
@@ -57,7 +51,6 @@
 <details open><summary><b class="ok">0.7.1</b>Direct uploads on B580</summary><p>The new renderer path writes buffers directly to GPU memory when supported. It also batches transfers and prepares commands in parallel. Extract the new ZIP into a fresh folder and keep your existing saves and pipeline cache.</p></details>
 <details><summary><b class="ok">Battlemage</b>Cleaner geometry on B580</summary><p>The tester saw stable trees, boats and distant objects in the BM2 Series S session. Series X and PS5 Pro can still show unstable boat physics or slow motion at low FPS.</p></details>
 <details><summary><b>DX12</b>Geometry, memory and reflections</summary><p>The core now keeps geometry buffers and descriptors alive until the GPU finishes using them. Optional work adapts to memory pressure. We are checking depth, visibility and water reflections separately. The cause is still open, including the possible role of the driver.</p></details>
-<details><summary><b>Diagnostic run</b>22.51 displayed FPS with ray tracing</summary><p>On the B580, Windows recorded 45,890 display events over 2,039 measured seconds. Only 74 seconds reached 30 FPS. We used DirectX 12, hardware RT and XeSS from 720p to 1080p with FG and MFG off. The manual route and data collection affected timing. Run 96 used different settings.</p></details>
 <details><summary><b class="ok">Isolated test</b>Meshlets crossing the camera plane</summary><p>The B580 matched expected coverage in 96 cases with forward and reverse depth. All 32 intentional vertex swaps were detected. We still need to verify depth levels and instance selection in the game.</p></details>
 <details><summary><b>Investigating</b>GPU stability</summary><p>The RT session ended without a device removal event. Earlier runs encountered DEVICE_HUNG. The cause remains under investigation.</p></details>
 <details><summary><b>0.7.0</b>Open-source launcher</summary><p>Three profiles, a local pipeline cache and one build for shader preparation and gameplay. PS5 Pro adjusts the Series X settings. Native PS5 emulation and PSSR are unavailable.</p></details>

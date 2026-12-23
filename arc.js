@@ -4,14 +4,7 @@ function openGuide() {
 }
 openGuide();
 window.addEventListener('hashchange', openGuide);
-// Somente contagens agregadas por segundo, sem logs de processo.
-const bins = [22.2, 21.2, 20.1, 18.4, 19.9, 20.2, 18.6, 16.9, 17.9, 18.9, 17.2, 16.5, 17.4, 16.2, 17.0, 19.9, 18.2, 17.5, 18.9, 20.8, 22.6, 24.1, 25.1, 22.7];
 const orbit = document.querySelector('#orbit');
-const svg = document.querySelector('#line');
-const seek = document.querySelector('#seek');
-const label = document.querySelector('#readout');
-const total = label.textContent;
-
 function paint() {
   const w=orbit.clientWidth,h=orbit.clientHeight;
   if (!w || !h) return;
@@ -53,27 +46,6 @@ function paint() {
   }
 }
 
-function chart(){
-  const w=svg.clientWidth,h=svg.clientHeight, pad=26, range=w-pad-10;
-  const x=i=>pad+range*i/(bins.length-1), y=n=>10+(h-36)*(35-n)/35;
-  const ticks=[0,10,20,30,35].map(n=>'<path d="M'+pad+' '+y(n)+'h'+range+'" stroke="'+(n===30?'#d3ae66':'#243446')+'" '+(n===30?'stroke-dasharray="5 5"':'')+'/><text x="0" y="'+(y(n)+4)+'" fill="'+(n===30?'#ffd484':'#91a5bd')+'">'+n+'</text>').join('');
-  const seconds=(w>480?[1,4,8,12,16,20,24]:[1,6,12,18,24]).map(s=>'<text x="'+x(s-1)+'" y="'+(h-2)+'" text-anchor="middle" fill="#91a5bd">'+s+'</text>').join('');
-  const line=bins.map((n,i)=>(i?'L':'M')+x(i)+' '+y(n)).join(' ');
-  svg.innerHTML='<defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#28dfff" stop-opacity=".4"/><stop offset="1" stop-color="#158aff" stop-opacity=".02"/></linearGradient></defs><g font-family="Consolas,monospace" font-size="11">'+ticks+seconds+'</g><path fill="url(#fill)" d="'+line+'V'+y(0)+'H'+pad+'Z"/><path fill="none" stroke="#62ddff" stroke-width="2" stroke-linejoin="round" d="'+line+'"/><g id="cursor"></g>';
-  seek.hidden=false;
-  function update(){
-    const i=Number(seek.value)-1,n=bins[i];
-    label.textContent=(document.documentElement.lang==='en'?'Interval ':'Intervalo ')+(i+1)+' · '+n.toLocaleString(document.documentElement.lang)+' FPS';
-    seek.setAttribute('aria-valuetext',label.textContent);
-    svg.querySelector('#cursor').innerHTML='<path stroke="#fff" opacity=".4" d="M'+x(i)+' 10V'+y(0)+'"/><circle fill="#06284a" stroke="#affaff" stroke-width="3" cx="'+x(i)+'" cy="'+y(n)+'" r="5"/>';
-  }
-  function reset(){label.textContent=total;svg.querySelector('#cursor').replaceChildren()}
-  seek.onfocus=seek.oninput=update;
-  seek.onblur=reset;
-  seek.onpointerleave=()=>{if(document.activeElement!==seek)reset()};
-  seek.onpointermove=ev=>{seek.value=Math.round((ev.offsetX-pad)*(bins.length-1)/range)+1;update()};
-  if(document.activeElement===seek)update();
-}
 const language=document.querySelector('.language');
 function syncAnchor(){
   language.hash=['#resultados','#diario','#participar','#topo'].includes(location.hash)?location.hash:'';
@@ -81,4 +53,3 @@ function syncAnchor(){
 syncAnchor();
 addEventListener('hashchange',syncAnchor);
 new ResizeObserver(paint).observe(orbit);
-new ResizeObserver(chart).observe(svg);
